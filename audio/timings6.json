@@ -1,0 +1,86 @@
+{
+ "torch": "2.8.0+cpu",
+ "threads": 2,
+ "runs": [
+  {
+   "model": "mohammedaly22/VoiceTut-TTS",
+   "load_s": 7.0
+  },
+  {
+   "tag": "vt",
+   "i": 0,
+   "sec": 127.2,
+   "audio_s": 5.8
+  },
+  {
+   "tag": "vt",
+   "i": 2,
+   "sec": 137.8,
+   "audio_s": 6.9
+  },
+  {
+   "tag": "vt",
+   "i": 4,
+   "sec": 111.4,
+   "audio_s": 4.5
+  },
+  {
+   "tag": "vt",
+   "i": 8,
+   "sec": 114.2,
+   "audio_s": 4.5
+  },
+  {
+   "model": "masterofaudio2077/voicetut-egyptian-tashkeel",
+   "load_s": 10.4
+  },
+  {
+   "tag": "vttv",
+   "i": 0,
+   "sec": 127.8,
+   "audio_s": 5.2
+  },
+  {
+   "tag": "vttv",
+   "i": 2,
+   "sec": 139.1,
+   "audio_s": 6.8
+  },
+  {
+   "tag": "vttv",
+   "i": 4,
+   "sec": 112.9,
+   "audio_s": 4.3
+  },
+  {
+   "tag": "vttv",
+   "i": 8,
+   "sec": 114.1,
+   "audio_s": 4.6
+  },
+  {
+   "tag": "vttp",
+   "i": 0,
+   "sec": 126.1,
+   "audio_s": 5.8
+  },
+  {
+   "tag": "vttp",
+   "i": 2,
+   "sec": 138.4,
+   "audio_s": 7.0
+  },
+  {
+   "tag": "vttp",
+   "i": 4,
+   "sec": 112.4,
+   "audio_s": 4.4
+  },
+  {
+   "tag": "vttp",
+   "i": 8,
+   "sec": 115.1,
+   "audio_s": 4.5
+  }
+ ]
+}
