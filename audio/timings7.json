@@ -1,0 +1,54 @@
+{
+ "torch": "2.8.0+cpu",
+ "threads": 2,
+ "runs": [
+  {
+   "spk": "Hanan",
+   "i": 0,
+   "sec": 127.9,
+   "audio_s": 6.5
+  },
+  {
+   "spk": "Hanan",
+   "i": 2,
+   "sec": 140.2,
+   "audio_s": 7.8
+  },
+  {
+   "spk": "Hanan",
+   "i": 4,
+   "sec": 113.1,
+   "audio_s": 5.0
+  },
+  {
+   "spk": "Hanan",
+   "i": 8,
+   "sec": 111.7,
+   "audio_s": 5.1
+  },
+  {
+   "spk": "Yasmin",
+   "i": 0,
+   "sec": 97.4,
+   "audio_s": 4.4
+  },
+  {
+   "spk": "Yasmin",
+   "i": 2,
+   "sec": 106.0,
+   "audio_s": 5.3
+  },
+  {
+   "spk": "Yasmin",
+   "i": 4,
+   "sec": 88.0,
+   "audio_s": 3.4
+  },
+  {
+   "spk": "Yasmin",
+   "i": 8,
+   "sec": 89.4,
+   "audio_s": 3.5
+  }
+ ]
+}
