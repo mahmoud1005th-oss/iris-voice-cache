@@ -15,9 +15,9 @@ for i, t in zip(IDX, lines):
     t1 = time.time()
     try:
         a = m.generate(text=t, ref_audio="ref.wav", ref_text=REF_TEXT)
-        sf.write(f"audio/clone4_{i:02d}.wav", a[0].astype("float32"), 24000)
-        subprocess.run(["ffmpeg","-loglevel","error","-y","-i",f"audio/clone4_{i:02d}.wav","-c:a","libmp3lame","-b:a","64k",f"audio/clone4_{i:02d}.mp3"],check=True)
-        os.remove(f"audio/clone4_{i:02d}.wav")
+        sf.write(f"audio/clone5_{i:02d}.wav", a[0].astype("float32"), 24000)
+        subprocess.run(["ffmpeg","-loglevel","error","-y","-i",f"audio/clone5_{i:02d}.wav","-c:a","libmp3lame","-b:a","64k",f"audio/clone5_{i:02d}.mp3"],check=True)
+        os.remove(f"audio/clone5_{i:02d}.wav")
         log["lines"].append({"i": i, "sec": round(time.time()-t1, 1), "audio_s": round(len(a[0])/24000, 1)})
     except Exception as e:
         log["lines"].append({"i": i, "error": str(e)[:200]})
