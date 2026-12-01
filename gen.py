@@ -1,24 +1,33 @@
-import json, time, subprocess, os, torch, soundfile as sf
+import json, time, subprocess, os, sys, torch, soundfile as sf
 os.makedirs("audio", exist_ok=True)
-REF_TEXT = "أهلا يا صاحبي، انهرده هنزاكر الجمع والطرح سوا، ومتقلقش، هنخليها سهلة."
-subprocess.run(["edge-tts","--voice","ar-EG-ShakirNeural","--text",REF_TEXT,"--write-media","ref.mp3"],check=True)
-subprocess.run(["ffmpeg","-loglevel","error","-y","-i","ref.mp3","-ac","1","-ar","24000","ref.wav"],check=True)
+subprocess.run([sys.executable,"-m","pip","install","-q","--no-deps","voicetut-tts"],check=True)
+from huggingface_hub import snapshot_download
+from voicetut_tts import VoiceTutTTS
 lines = json.load(open("lines.json", encoding="utf-8"))
-log = {"torch": torch.__version__, "threads": torch.get_num_threads(), "lines": []}
-from omnivoice import OmniVoice
-t0 = time.time()
-m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
-log["load_s"] = round(time.time()-t0, 1)
-json.dump(log, open("audio/timings.json","w"), indent=1)
 IDX=[0,2,4,8]
-for i, t in zip(IDX, lines):
-    t1 = time.time()
+log = {"torch": torch.__version__, "threads": torch.get_num_threads(), "runs": []}
+def save(tag,i,w):
+    p=f"audio/{tag}_{i:02d}"
+    sf.write(p+".wav", w.astype("float32"), 24000)
+    subprocess.run(["ffmpeg","-loglevel","error","-y","-i",p+".wav","-c:a","libmp3lame","-b:a","64k",p+".mp3"],check=True)
+    os.remove(p+".wav")
+base_dir = snapshot_download("mohammedaly22/VoiceTut-TTS")
+refs = os.path.join(base_dir,"reference_speakers","references.json")
+for tag,repo,variants in [("vt","mohammedaly22/VoiceTut-TTS",[("",True)]),
+                          ("vtt","masterofaudio2077/voicetut-egyptian-tashkeel",[("v",False),("p",True)])]:
     try:
-        a = m.generate(text=t, ref_audio="ref.wav", ref_text=REF_TEXT)
-        sf.write(f"audio/clone5_{i:02d}.wav", a[0].astype("float32"), 24000)
-        subprocess.run(["ffmpeg","-loglevel","error","-y","-i",f"audio/clone5_{i:02d}.wav","-c:a","libmp3lame","-b:a","64k",f"audio/clone5_{i:02d}.mp3"],check=True)
-        os.remove(f"audio/clone5_{i:02d}.wav")
-        log["lines"].append({"i": i, "sec": round(time.time()-t1, 1), "audio_s": round(len(a[0])/24000, 1)})
+        t0=time.time()
+        m = VoiceTutTTS.from_pretrained(repo, references=refs, device="cpu", dtype="float32", language="arz")
+        log["runs"].append({"model":repo,"load_s":round(time.time()-t0,1)})
     except Exception as e:
-        log["lines"].append({"i": i, "error": str(e)[:200]})
-    json.dump(log, open("audio/timings.json","w"), indent=1)
+        log["runs"].append({"model":repo,"load_error":str(e)[:300]}); json.dump(log,open("audio/timings6.json","w"),indent=1); continue
+    for suf,norm in variants:
+        for i,t in zip(IDX,lines):
+            t1=time.time()
+            try:
+                w=m.synthesize(t, speaker="Ahmed", language="arz", normalize=norm, num_step=24)
+                save(f"{tag}{suf}",i,w)
+                log["runs"].append({"tag":tag+suf,"i":i,"sec":round(time.time()-t1,1),"audio_s":round(len(w)/24000,1)})
+            except Exception as e:
+                log["runs"].append({"tag":tag+suf,"i":i,"error":str(e)[:200]})
+            json.dump(log,open("audio/timings6.json","w"),indent=1)
